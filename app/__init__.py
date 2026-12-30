@@ -1,0 +1,1 @@
+"""AlertIQ FastAPI application package."""

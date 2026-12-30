@@ -1,0 +1,42 @@
+﻿# Python generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Jupyter notebooks and local experiments
+*.ipynb
+*.zip
+
+# Backup archive
+backups/
+
+# Local secrets
+.env
+.streamlit/secrets.toml
+
+# Large training datasets
+datasets/
+data/transactions.csv
+data/transactions_featured.csv
+data/generator_v2/splits/
+
+# Old experimental model artifacts
+artifacts/generator_v2/
+
+# Local investigation and audit helper files
+calibrated_lr_search_output*.txt
+fallback_provenance_cells.txt
+check_legacy_models.py
+find_calibrated_lr_fit.py
+find_fallback_notebooks.py
+find_fallback_training_code.py
+inspect_calibrated_lr.py
+inspect_fallback_candidates.py
+inspect_legacy_fallback_metadata.py
+test_legacy_fallback_compatibility.py
+project_inventory.txt
+"project structure.md"
+Fallback_Model_Training_and_Reproducibility_Audit.md
+
+project structure.md

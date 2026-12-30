@@ -1,0 +1,30 @@
+audit_id,alert_id,transaction_id,action,field_name,old_value,new_value,changed_by,changed_at
+AUD-D490910D7DF8,ALT-20261204-00001,DEMO-000001,Investigation Updated,investigator,Unassigned,Khushi,Khushi,2026-12-19T11:26:20
+AUD-E3412C3E32D6,ALT-20261204-00001,DEMO-000001,Investigation Updated,status,New,Under Review,Khushi,2026-12-19T11:26:20
+AUD-E2ED909F6AA7,ALT-20261204-00001,DEMO-000001,Investigation Updated,investigation_notes,,Initial investigation started for audit trail testing.,Khushi,2026-12-19T11:26:20
+AUD-9230A609A6D0,ALT-20261204-00003,DEMO-000005,Investigation Updated,investigator,Unassigned,Khushi,Khushi,2026-12-21T11:49:01
+AUD-84354DF8A051,ALT-20261204-00003,DEMO-000005,Investigation Updated,status,New,Escalated,Khushi,2026-12-21T11:49:01
+AUD-28E04BCC6FD0,ALT-20261204-00003,DEMO-000005,Investigation Updated,investigation_notes,,,Khushi,2026-12-21T11:49:01
+AUD-41E92A993CE9,ALT-20261204-00003,DEMO-000005,Investigation Updated,investigation_notes,,,Khushi,2026-12-21T11:49:17
+AUD-353A3636A2A3,ALT-20261204-00006,DEMO-000008,Investigation Updated,investigator,Unassigned,Dharmit,Dharmit,2026-12-21T11:54:44
+AUD-7A75D3AB285A,ALT-20261204-00006,DEMO-000008,Investigation Updated,status,New,Under Review,Dharmit,2026-12-21T11:54:44
+AUD-60118F9489E0,ALT-20261204-00006,DEMO-000008,Investigation Updated,investigation_notes,,Initial investigation started. Reviewing transaction details.,Dharmit,2026-12-21T11:54:44
+AUD-C33A78ADFDFC,ALT-20261204-00004,DEMO-000006,Investigation Updated,investigator,Unassigned,Priti,Priti,2026-12-21T11:56:12
+AUD-8EB2346DB7ED,ALT-20261204-00004,DEMO-000006,Investigation Updated,status,New,Under Review,Priti,2026-12-21T11:56:12
+AUD-F75B82B40590,ALT-20261204-00004,DEMO-000006,Investigation Updated,investigation_notes,,Initial investigation started. Reviewing transaction details.,Priti,2026-12-21T11:56:12
+AUD-72B87A49DF95,ALT-20261204-00012,DEMO-000017,Investigation Updated,investigator,Unassigned,Ramila,Ramila,2026-12-24T18:44:56
+AUD-D03B3E9A5540,ALT-20261204-00012,DEMO-000017,Investigation Updated,status,New,Closed,Ramila,2026-12-24T18:44:56
+AUD-734A5FA81A14,ALT-20261204-00012,DEMO-000017,Investigation Updated,decision,Pending,False Positive,Ramila,2026-12-24T18:44:56
+AUD-DBC4AC75437A,ALT-20261204-00012,DEMO-000017,Investigation Updated,investigation_notes,,Confirmed By ramila,Ramila,2026-12-24T18:44:56
+AUD-96A5EECF9F0B,ALT-20261204-00012,DEMO-000017,Investigation Updated,investigator,Ramila,Me,Me,2026-12-24T18:45:31
+AUD-6ED22BA6611B,ALT-20261204-00024,DEMO-000038,Investigation Updated,investigator,Unassigned,Khush,Khush,2026-12-24T18:46:05
+AUD-803FF9BA17A9,ALT-20261204-00024,DEMO-000038,Investigation Updated,status,New,Under Review,Khush,2026-12-24T18:46:05
+AUD-321C218E52AE,ALT-20261204-00024,DEMO-000038,Investigation Updated,decision,Pending,Unable to Determine,Khush,2026-12-24T18:46:05
+AUD-D999C94A4969,ALT-20261204-00024,DEMO-000038,Investigation Updated,investigation_notes,,,Khush,2026-12-24T18:46:05
+AUD-3754F545DABF,ALT-20261204-00024,DEMO-000038,Investigation Updated,investigation_notes,,ABC,Khush,2026-12-24T18:49:36
+AUD-67900B22B6CB,ALT-20261204-00024,DEMO-000038,Investigation Updated,decision,Unable to Determine,Confirmed Fraud,Khush,2026-12-24T18:50:03
+AUD-B9BB88748796,ALT-20261204-00030,DEMO-000046,Investigation Updated,investigator,Unassigned,Dharmit Patel,Dharmit Patel,2026-12-24T19:09:47
+AUD-F3945A37C687,ALT-20261204-00030,DEMO-000046,Investigation Updated,status,New,Under Review,Dharmit Patel,2026-12-24T19:09:47
+AUD-99D38614508A,ALT-20261204-00030,DEMO-000046,Investigation Updated,decision,Pending,False Positive,Dharmit Patel,2026-12-24T19:09:47
+AUD-B8740DAB364B,ALT-20261204-00030,DEMO-000046,Investigation Updated,investigation_notes,,For under Review,Dharmit Patel,2026-12-24T19:09:47
+AUD-CC97749A6762,ALT-20261204-00001,DEMO-000001,Investigation Updated,investigator,Khushi,K to D,K to D,2026-12-24T19:17:26
