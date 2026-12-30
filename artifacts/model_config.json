@@ -1,0 +1,11 @@
+{
+    "model_name": "Platt Calibrated Logistic Regression",
+    "threshold": 0.001,
+    "target_column": "is_fraud",
+    "training_dataset": "transactions.csv",
+    "test_roc_auc": 0.596885,
+    "test_pr_auc": 0.002625,
+    "test_recall": 0.717742,
+    "test_precision": 0.001557,
+    "created_at": "2026-12-04T13:40:35.813928"
+}
