@@ -7,6 +7,7 @@ import requests
 import json
 import math
 import sys
+import uuid
 from html import escape
 from datetime import datetime
 
@@ -1071,7 +1072,7 @@ if selected_navigation == "Flagged Accounts":
     st.caption("AML alert investigation and governance workflow")
 
     alert_file = BASE_DIR / "data" / "alerts.csv"
-
+    audit_file = BASE_DIR / "data" / "alert_audit_log.csv"
     if not alert_file.exists():
         st.warning("No alert records were found. Please initialize the alert data before using this workspace.")
     else:
@@ -1196,20 +1197,104 @@ if selected_navigation == "Flagged Accounts":
 
                 if save:
                     if not investigator.strip():
-                        alertiq_validation_error("Please enter the name of the person handling this alert.")
+                        alertiq_validation_error(
+                            "Please enter the name of the person handling this alert."
+                        )
                     else:
                         mask = alerts["alert_id"].astype(str) == selected_id
 
-                        alerts.loc[mask, "investigator"] = investigator.strip()
-                        alerts.loc[mask, "status"] = status
-                        alerts.loc[mask, "decision"] = decision
-                        alerts.loc[mask, "investigation_notes"] = notes
-                        alerts.loc[mask, "updated_at"] = datetime.now().isoformat()
+                        if not mask.any():
+                            alertiq_validation_error(
+                                "Selected alert was not found."
+                            )
+                        else:
+                            old_row = alerts.loc[mask].iloc[0]
 
-                        alerts.to_csv(alert_file, index=False)
+                            new_values = {
+                                "investigator": investigator.strip(),
+                                "status": status,
+                                "decision": decision,
+                                "investigation_notes": notes
+                            }
 
-                        st.success("Investigation saved successfully!")
-                        st.rerun()
+                            changed_fields = []
+
+                            for field, new_value in new_values.items():
+                                old_value = old_row.get(field, "")
+                                old_value = (
+                                    "" if pd.isna(old_value)
+                                    else str(old_value)
+                                )
+                                new_value = str(new_value)
+
+                                if old_value != new_value:
+                                    changed_fields.append(
+                                        (field, old_value, new_value)
+                                    )
+
+                            if not changed_fields:
+                                st.info("No changes detected. Nothing to save.")
+                            else:
+                                changed_at = datetime.now().isoformat(
+                                    timespec="seconds"
+                                )
+
+                                for field, _, new_value in changed_fields:
+                                    alerts.loc[mask, field] = new_value
+
+                                alerts.loc[mask, "updated_at"] = changed_at
+
+                                audit_columns = [
+                                    "audit_id", "alert_id", "transaction_id",
+                                    "action", "field_name", "old_value",
+                                    "new_value", "changed_by", "changed_at"
+                                ]
+
+                                if audit_file.exists():
+                                    audit_df = pd.read_csv(audit_file)
+                                else:
+                                    audit_df = pd.DataFrame(
+                                        columns=audit_columns
+                                    )
+
+                                new_audit_records = []
+
+                                for field, old_value, new_value in changed_fields:
+                                    new_audit_records.append({
+                                        "audit_id": (
+                                            "AUD-" +
+                                            uuid.uuid4().hex[:12].upper()
+                                        ),
+                                        "alert_id": selected_id,
+                                        "transaction_id": str(
+                                            old_row["transaction_id"]
+                                        ),
+                                        "action": "Investigation Updated",
+                                        "field_name": field,
+                                        "old_value": old_value,
+                                        "new_value": new_value,
+                                        "changed_by": investigator.strip(),
+                                        "changed_at": changed_at
+                                    })
+
+                                new_audit_df = pd.DataFrame(
+                                    new_audit_records,
+                                    columns=audit_columns
+                                )
+
+                                alerts.to_csv(alert_file, index=False)
+
+                                audit_df = pd.concat(
+                                    [audit_df, new_audit_df],
+                                    ignore_index=True
+                                )
+                                audit_df.to_csv(audit_file, index=False)
+
+                                st.success(
+                                    f"Investigation saved successfully! "
+                                    f"{len(new_audit_records)} audit entries created."
+                                )
+                                st.rerun()
 
             else:
                 st.info("No alerts match the selected filters.")
@@ -1218,6 +1303,55 @@ if selected_navigation == "Flagged Accounts":
                 "Model-generated alerts are potential fraud cases, "
                 "not confirmed fraud."
             )
+            st.divider()
+            st.subheader("📋 Alert Audit History")
+
+            if audit_file.exists():
+                audit_history = pd.read_csv(audit_file)
+
+                if not audit_history.empty:
+                    if not filtered.empty:
+                        selected_history = audit_history[
+                            audit_history["alert_id"].astype(str) == selected_id
+                        ].copy()
+
+                        if not selected_history.empty:
+                            selected_history = selected_history.sort_values(
+                                "changed_at",
+                                ascending=False
+                            )
+
+                            st.metric(
+                                "Recorded Changes",
+                                len(selected_history)
+                            )
+
+                            st.dataframe(
+                                selected_history[
+                                    [
+                                        "changed_at",
+                                        "changed_by",
+                                        "field_name",
+                                        "old_value",
+                                        "new_value",
+                                        "action"
+                                    ]
+                                ],
+                                use_container_width=True,
+                                hide_index=True
+                            )
+                        else:
+                            st.info(
+                                "No audit history available for this alert yet."
+                            )
+                    else:
+                        st.info(
+                            "Select an alert by adjusting the filters to view its audit history."
+                        )
+                else:
+                    st.info("Audit log is currently empty.")
+            else:
+                st.info("Audit log file has not been created yet.")
 
 
 # ==========================================
