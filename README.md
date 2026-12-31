@@ -139,45 +139,45 @@ The following screenshots provide a visual overview of the AlertIQ dashboard and
 
 ### 4.2 Transaction Monitoring
 
-![Transaction Monitoring](screenshots/Transaction_Monitoring1.png)
+![Transaction Monitoring](screenshots/Transaction Monitoring1.png)
 
 ### 4.3 Fraud Analytics
 
-![Fraud Analytics](screenshots/Fraud_Analytics1.png)
-![Fraud Analytics](screenshots/Fraud_Analytics2.png)
-![Fraud Analytics](screenshots/Fraud_Analytics3.png)
+![Fraud Analytics](screenshots/Fraud Analytics1.png)
+![Fraud Analytics](screenshots/Fraud Analytics2.png)
+![Fraud Analytics](screenshots/Fraud Analytics3.png)
 
 ### 4.4 Risk Assessment
 
-![Risk Assessment](screenshots/Risk_Assessment1.png)
-![Risk Assessment](screenshots/Risk_Assessment2.png)
+![Risk Assessment](screenshots/Risk Assessment1.png)
+![Risk Assessment](screenshots/Risk Assessment2.png)
 
 ### 4.5 Model Performance
 
-![Model Performance](screenshots/Model_Performance1.png)
+![Model Performance](screenshots/Model Performance1.png)
 
 ### 4.6 Alert Management
 
-![Alert Management](screenshots/Alert_Management1.png)
-![Alert Management](screenshots/Alert_Management2.png)
-![Alert Management](screenshots/Alert_Management3.png)
-![Alert Management](screenshots/Alert_Management4.png)
+![Alert Management](screenshots/Alert Management1.png)
+![Alert Management](screenshots/Alert Management2.png)
+![Alert Management](screenshots/Alert Management3.png)
+![Alert Management](screenshots/Alert Management4.png)
 
 ### 4.7 Intelligent Review Strategies
 
-![Intelligent Review Strategies](screenshots/Intelligent_Review_Strategies1.png)
-![Intelligent Review Strategies](screenshots/Intelligent_Review_Strategies2.png)
-![Intelligent Review Strategies](screenshots/Intelligent_Review_Strategies3.png)
+![Intelligent Review Strategies](screenshots/Intelligent Review Strategies1.png)
+![Intelligent Review Strategies](screenshots/Intelligent Review Strategies2.png)
+![Intelligent Review Strategies](screenshots/Intelligent Review Strategies3.png)
 
 ### 4.8 Fraud Detection Engine
 
-![Fraud Detection Engine](screenshots/Fraud_Detection_Engine1.png)
-![Fraud Detection Engine](screenshots/Fraud_Detection_Engine2.png)
+![Fraud Detection Engine](screenshots/Fraud Detection Engine1.png)
+![Fraud Detection Engine](screenshots/Fraud Detection Engine2.png)
 
 ### 4.9 Risk Review Queue
 
-![Risk Review Queue](screenshots/Risk_Review_Queue1.png)
-![Risk Review Queue](screenshots/Risk_Review_Queue2.png)
+![Risk Review Queue](screenshots/Risk Review Queue1.png)
+![Risk Review Queue](screenshots/Risk Review Queue2.png)
 
 ---
 
