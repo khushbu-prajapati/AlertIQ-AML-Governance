@@ -128,7 +128,60 @@ Key capabilities include:
 
 ---
 
-## 4. System Architecture
+## 4. Dashboard Screenshots
+
+The following screenshots provide a visual overview of the AlertIQ dashboard and its nine integrated modules.
+
+### 4.1 Overview
+
+![AlertIQ Overview](screenshots/Overview1.png)
+![AlertIQ Overview](screenshots/Overview2.png)
+
+### 4.2 Transaction Monitoring
+
+![Transaction Monitoring](screenshots/Transaction_Monitoring1.png)
+
+### 4.3 Fraud Analytics
+
+![Fraud Analytics](screenshots/Fraud_Analytics1.png)
+![Fraud Analytics](screenshots/Fraud_Analytics2.png)
+![Fraud Analytics](screenshots/Fraud_Analytics3.png)
+
+### 4.4 Risk Assessment
+
+![Risk Assessment](screenshots/Risk_Assessment1.png)
+![Risk Assessment](screenshots/Risk_Assessment2.png)
+
+### 4.5 Model Performance
+
+![Model Performance](screenshots/Model_Performance1.png)
+
+### 4.6 Alert Management
+
+![Alert Management](screenshots/Alert_Management1.png)
+![Alert Management](screenshots/Alert_Management2.png)
+![Alert Management](screenshots/Alert_Management3.png)
+![Alert Management](screenshots/Alert_Management4.png)
+
+### 4.7 Intelligent Review Strategies
+
+![Intelligent Review Strategies](screenshots/Intelligent_Review_Strategies1.png)
+![Intelligent Review Strategies](screenshots/Intelligent_Review_Strategies2.png)
+![Intelligent Review Strategies](screenshots/Intelligent_Review_Strategies3.png)
+
+### 4.8 Fraud Detection Engine
+
+![Fraud Detection Engine](screenshots/Fraud_Detection_Engine1.png)
+![Fraud Detection Engine](screenshots/Fraud_Detection_Engine2.png)
+
+### 4.9 Risk Review Queue
+
+![Risk Review Queue](screenshots/Risk_Review_Queue1.png)
+![Risk Review Queue](screenshots/Risk_Review_Queue2.png)
+
+---
+
+## 5. System Architecture
 
 AlertIQ follows a modular architecture connecting the interactive dashboard, backend prediction service, machine learning models, analytical components, and alert governance workflows.
 
@@ -178,9 +231,9 @@ flowchart TD
 
 ---
 
-## 5. Machine Learning Approach
+## 6. Machine Learning Approach
 
-### 5.1 Primary Prediction Model
+### 6.1 Primary Prediction Model
 
 The primary transaction risk prediction model uses:
 
@@ -190,13 +243,13 @@ XGBoost is used for classification-based fraud-risk prediction, while Platt Scal
 
 The prediction service provides a fraud probability that can be used as an input for risk assessment and transaction prioritization.
 
-### 5.2 Fallback Prediction Model
+### 6.2 Fallback Prediction Model
 
 **Logistic Regression** is configured as the fallback prediction model.
 
 The primary and fallback models are integrated into the backend service to support an alternative prediction path when the primary prediction path cannot be used.
 
-### 5.3 Feature Engineering
+### 6.3 Feature Engineering
 
 The Transaction Risk Prediction Pipeline transforms transaction inputs before model inference.
 
@@ -208,7 +261,7 @@ The Transaction Risk Prediction Pipeline transforms transaction inputs before mo
 
 The pipeline includes numerical transformations, engineered features, and categorical encoding.
 
-### 5.4 Transaction Inputs
+### 6.4 Transaction Inputs
 
 The AlertIQ Transaction Risk Engine evaluates transactions using the following input attributes:
 
@@ -227,7 +280,7 @@ The AlertIQ Transaction Risk Engine evaluates transactions using the following i
 - Device type
 - Primary device indicator
 
-### 5.5 Risk Assessment Output
+### 6.5 Risk Assessment Output
 
 The prediction service provides transaction-level prediction information, including:
 
@@ -240,7 +293,7 @@ The prediction probability is a model output and should not be interpreted as a 
 
 ---
 
-## 6. Batch Risk Assessment and Review Prioritization
+## 7. Batch Risk Assessment and Review Prioritization
 
 AlertIQ supports batch transaction scoring through its Transaction Risk API.
 
@@ -260,7 +313,7 @@ This represents a prioritization reference used by the experimental workflow. It
 
 ---
 
-## 7. Intelligent Review Strategies
+## 8. Intelligent Review Strategies
 
 AlertIQ includes an experimental reinforcement learning component to explore alternative transaction review strategies.
 
@@ -288,7 +341,7 @@ These results are experimental evaluation outputs and should not be interpreted 
 
 ---
 
-## 8. API Documentation
+## 9. API Documentation
 
 The backend is implemented using FastAPI and exposes endpoints for health monitoring and transaction prediction.
 
@@ -346,7 +399,7 @@ The health endpoint provides information about:
 
 ---
 
-## 9. Technology Stack
+## 10. Technology Stack
 
 | Category | Technologies |
 |---|---|
@@ -366,7 +419,7 @@ The health endpoint provides information about:
 
 ---
 
-## 10. Project Structure
+## 11. Project Structure
 
 The repository is organized into separate application, dashboard, model, data, and documentation components.
 
@@ -394,6 +447,9 @@ AlertIQ-AML-Governance/
 ├── datasets/
 │   └── Experimental datasets and supporting data
 │
+├── screenshots/
+│   └── Dashboard screenshots
+│
 ├── tests/
 │   └── API and application validation tests
 │
@@ -403,11 +459,11 @@ AlertIQ-AML-Governance/
 └── README.md
 ```
 
-*Note: The structure above summarizes the main project components. Some experimental datasets and local development files may be excluded from the public repository.*
+*Note: The structure above summarizes the main project components. Some experimental datasets and local development files may be excluded from the repository.*
 
 ---
 
-## 11. Local Setup and Installation
+## 12. Local Setup and Installation
 
 ### Prerequisites
 
@@ -474,7 +530,7 @@ http://127.0.0.1:8000/docs
 
 ---
 
-## 12. Deployment
+## 13. Deployment
 
 AlertIQ uses separate hosting services for the dashboard and backend.
 
@@ -494,7 +550,7 @@ The dashboard communicates with the deployed backend for supported prediction wo
 
 ---
 
-## 13. Model Governance and Monitoring
+## 14. Model Governance and Monitoring
 
 Model governance is an important part of the AlertIQ framework.
 
@@ -527,7 +583,7 @@ The audit workflow records investigation-related changes, including the investig
 
 ---
 
-## 14. Data and Experimental Scope
+## 15. Data and Experimental Scope
 
 AlertIQ uses synthetic experimental transaction data for demonstration and development.
 
@@ -551,7 +607,7 @@ No real customer transaction records should be submitted to the public demonstra
 
 ---
 
-## 15. Testing and Validation
+## 16. Testing and Validation
 
 The project includes validation of important backend and prediction workflows.
 
@@ -571,7 +627,7 @@ Testing results should be interpreted within the scope of the available experime
 
 ---
 
-## 16. Future Enhancements
+## 17. Future Enhancements
 
 Potential future improvements include:
 
@@ -587,7 +643,7 @@ Potential future improvements include:
 
 ---
 
-## 17. Limitations and Disclaimer
+## 18. Limitations and Disclaimer
 
 AlertIQ is an educational and experimental software project demonstrating an integrated AML transaction monitoring and alert governance workflow.
 
@@ -605,7 +661,7 @@ Production deployment would require independent validation, security assessment,
 
 ---
 
-## 18. Author
+## 19. Author
 
 **Khushbu Prajapati**
 
@@ -617,7 +673,7 @@ Project Repository: [AlertIQ – AML Alert Governance Framework](https://github.
 
 ---
 
-## 19. License
+## 20. License
 
 This repository is available for educational, demonstration, and research purposes.
 
